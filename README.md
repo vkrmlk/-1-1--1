@@ -799,3 +799,52 @@ int main() {
     hello(-1);
     return 0;
 }
+доп 2 
+#include <iostream>
+#include <cstdio>
+
+
+
+double func(long long *a); // прототип
+
+int main() {
+    long long x;
+    scanf_s("%lld", &x);
+    printf("%lf\n", func(&x));
+    return 0;
+}
+
+double func(long long *a) { // определение
+    return *a / 2.0;
+
+
+доп 3
+#include <iostream>
+
+#include <cstdio>
+
+long long fib(int k) { // рекурсия
+    if (k <= 2) return 1;
+    return fib(k - 1) + fib(k - 2);
+}
+
+int readN() { // 
+    int n;
+    printf("Введите n (n >= 1): ");
+    scanf_s("%d", &n);
+    if (n < 1) {
+        printf("Ошибка: n должно быть не меньше 1!\n");
+        return readN(); 
+    }
+    return n;
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    int n = readN();
+    
+    for (int i = 1; i <= n; i++)
+        printf("%lld ", fib(i));
+    printf("\n");
+    return 0;
+}
