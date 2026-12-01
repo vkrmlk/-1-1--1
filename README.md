@@ -676,3 +676,109 @@ int main()
 
     return 0;
 }
+8 лб 8 задача 
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <locale.h>
+
+const int N = 8;
+const int months = 12;
+
+double zp(const double salaries[], int months) {
+    double sum = 0.0;
+    for (int i = 0; i < months; i++) {
+        sum += salaries[i];
+    }
+    return sum;
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    srand((unsigned)time(NULL));
+
+    const char* surnames[] = { "Ivanov", "Petrov", "Sidorov", "Smirnov",
+                               "Kuznetsov", "Popov", "Vasilev", "Morozov" };
+    double salaries[N][12];
+    double itogSalaries[N];
+
+    printf("Зарплата по месяцам (случайная):\n");
+    for (int i = 0; i < N; i++) {
+        printf("%-10s", surnames[i]);
+        for (int j = 0; j < months; j++) {
+            salaries[i][j] = 20000 + rand() % 60001;
+            printf("%7.0f", salaries[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nГодовая зарплата всех сотрудников:\n");
+    int minI = 0, maxI = 0;
+    for (int i = 0; i < N; i++) {
+        itogSalaries[i] = zp(salaries[i], months);
+        printf("- %-10s %.2f\n", surnames[i], itogSalaries[i]);
+        if (itogSalaries[i] < itogSalaries[minI]) minI = i;
+        if (itogSalaries[i] > itogSalaries[maxI]) maxI = i;
+    }
+
+    printf("\nМинимальная годовая зарплата: %s (%.2f)\n", surnames[minI], itogSalaries[minI]);
+    printf("Максимальная годовая зарплата: %s (%.2f)\n", surnames[maxI], itogSalaries[maxI]);
+    return 0;
+
+	8 лб 9 задача 
+	#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <locale.h>
+#include <stdlib.h>
+#include <time.h>
+const int N = 100;
+const int min_val = 5;
+const int max_val = 25;
+
+// Подсчет количества повторений числа x в массиве
+int countRepeats(int(&a)[N], int n, int x) {
+    int cnt = 0;// повторения 
+    for (int i = 0; i < n; i++) {
+        if (a[i] == x) {
+            cnt++;
+        }
+    }
+    return cnt;
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    srand((unsigned int)time(NULL));
+    int a[N];
+
+    // Заполнение массива случайными числами
+    printf("Исходный массив:\n");
+    for (int i = 0; i < N; i++) {
+        a[i] = min_val + rand() % (max_val - min_val + 1);
+        printf("%3d ", a[i]);
+        if ((i + 1) % 10 == 0) {
+            printf("\n");
+        }
+    }
+
+    // Поиск максимального количества повторений
+    int maxCount = 0;
+    for (int v = min_val; v <= max_val; v++) {
+        int c = countRepeats(a, N, v);
+        if (c > maxCount) {
+            maxCount = c;
+        }
+    }
+
+    // Вывод 
+    printf("\nМаксимальное количество повторений: %d\n", maxCount);
+    printf("Числа, встречающиеся максимально часто:\n");
+    for (int v = min_val; v <= max_val; v++) {
+        if (countRepeats(a, N, v) == maxCount) {
+            printf("Число %2d | повторений: %d\n", v, maxCount);
+        }
+    }
+
+    return 0;
+}
