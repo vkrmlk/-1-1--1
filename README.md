@@ -782,3 +782,20 @@ int main() {
 
     return 0;
 }
+доп задача 1 
+#include <iostream>
+#include <cstdio>
+
+void hello(int n) {
+    if (n <= 0) return;
+    printf("Привет, Виктория\n");
+    hello(n - 1);
+}
+
+int main() {
+    int n;
+    setlocale(LC_ALL, "Russian");
+    
+    hello(-1);
+    return 0;
+}
